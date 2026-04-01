@@ -6,6 +6,27 @@ let frameCount = 0;
 let fpsTimer = null;
 let lastFps = 0;
 
+// ─── Sound Alert ─────────────────────────────────────────────────────────────
+
+function playAlertSound() {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(800, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(1200, ctx.currentTime + 0.1);
+    
+    gain.gain.setValueAtTime(0.3, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.5);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    osc.start();
+    osc.stop(ctx.currentTime + 0.5);
+}
+
 // ─── Mode Switch ─────────────────────────────────────────────────────────────
 
 function switchMode(mode) {
@@ -261,6 +282,7 @@ async function postToServer(formData) {
 function displayResult(fireDetected) {
     if (fireDetected) {
         showResult("🔥 CRITICAL: FIRE DETECTED", "danger");
+        playAlertSound();
     } else {
         showResult("✅ SAFE: No Anomalies", "safe");
     }

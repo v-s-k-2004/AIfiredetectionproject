@@ -54,8 +54,13 @@ def detect():
 def send_alert_if_needed():
     global last_alert_time
     now = time.time()
+    
+    # Sound alarm (ALWAYS beep immediately for fire)
+    import winsound
+    winsound.Beep(2500, 1000) # Frequency, duration
+    
     if now - last_alert_time < ALERT_COOLDOWN:
-        return  # Still in cooldown, skip
+        return  # Still in cooldown for email/remote alert
     last_alert_time = now
     send_alert()
 
