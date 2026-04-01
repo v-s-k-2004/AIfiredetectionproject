@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Fire Detection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="scanline-overlay"></div>
+
+<div class="app-container">
+    <div class="scanner-card">
+        <div class="header">
+            <div class="icon-pulse">
+                <span>🔥</span>
+                <div class="ring ring1"></div>
+                <div class="ring ring2"></div>
+            </div>
+            <h2>FIRE SENTINEL</h2>
+            <p>Neural thermal anomaly detection system — powered by YOLOv8</p>
+        </div>
+
+        <!-- Mode Toggle -->
+        <div class="mode-toggle">
+            <button class="mode-btn active" id="uploadModeBtn" onclick="switchMode('upload')">
+                <span>📁</span> Upload Image
+            </button>
+            <button class="mode-btn" id="cameraModeBtn" onclick="switchMode('camera')">
+                <span>📷</span> Live Camera
+            </button>
+        </div>
+
+        <!-- Upload Mode -->
+        <div id="uploadMode">
+            <div class="upload-area" id="upload-area">
+                <div class="upload-icon">📸</div>
+                <p class="upload-text" id="uploadText">Select an image to analyze</p>
+                <input type="file" id="imageInput" accept="image/*" onchange="updateFileName()" />
+            </div>
+            <button class="detect-btn" id="detectBtn" onclick="uploadImage()">
+                <span class="btn-text" id="btnText">Detect Fire</span>
+                <div class="loader" id="loader"></div>
+            </button>
+        </div>
+
+        <!-- Camera Mode -->
+        <div id="cameraMode" style="display:none;">
+            <div class="camera-container" id="cameraContainer">
+                <video id="videoFeed" autoplay playsinline muted></video>
+                <canvas id="overlayCanvas"></canvas>
+                <div class="camera-hud">
+                    <div class="hud-corner tl"></div>
+                    <div class="hud-corner tr"></div>
+                    <div class="hud-corner bl"></div>
+                    <div class="hud-corner br"></div>
+                    <div class="scan-line" id="scanLine"></div>
+                    <div class="hud-label">LIVE FEED</div>
+                    <div class="hud-fps" id="hudFps">-- FPS</div>
+                </div>
+            </div>
+
+            <div class="camera-controls">
+                <button class="cam-btn start-btn" id="startCamBtn" onclick="startCamera()">
+                    ▶ Start Camera
+                </button>
+                <button class="cam-btn stop-btn" id="stopCamBtn" onclick="stopCamera()" style="display:none;">
+                    ■ Stop
+                </button>
+                <button class="cam-btn snap-btn" id="snapBtn" onclick="snapAndDetect()" style="display:none;">
+                    ◎ Scan Frame
+                </button>
+            </div>
+
+            <div class="auto-scan-row">
+                <label class="toggle-label">
+                    <input type="checkbox" id="autoScanToggle" onchange="toggleAutoScan()">
+                    <span class="toggle-slider"></span>
+                    Auto-scan every
+                </label>
+                <select id="scanInterval" class="interval-select">
+                    <option value="1000">1 sec</option>
+                    <option value="2000" selected>2 sec</option>
+                    <option value="5000">5 sec</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Result -->
+        <div class="result-container" id="result-container">
+            <h3 id="result"></h3>
+        </div>
+
+        <!-- Alert Log -->
+        <div class="alert-log" id="alertLog" style="display:none;">
+            <div class="log-header">⚡ Detection Log</div>
+            <ul id="logList"></ul>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
